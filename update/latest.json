@@ -1,0 +1,6 @@
+{
+ "build": 10000,
+ "version": "1.0.0",
+ "notes": "Underkarst joins the launcher, playable offline",
+ "web": { "file": "underkarst-1.0.0.zip", "sha256": "910a0e41bca40168c07c924585bf63e08ec274467a6cdb6babd1f1c1774fa307" }
+}
