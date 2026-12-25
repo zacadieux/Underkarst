@@ -334,6 +334,7 @@ function CaveCore(seedStr, wantPattern, size, again) {
       }
       if (gour1 > 0) E.calc = max(E.calc, gour1);
       for (let n = 0; n < c.l.length; n++) { const b = c.l[n]; if (b.casc) { const h = clamp((y - b.m) / b.h, 0, 1.3), ex = x - b.x, ez = z - b.z, e = hypot(ex, ez), an = atan2(ez, ex), tr = (1 - h) * 7, ft = tr - floor(tr), rad = 1.9 + 3.7 * (1 - h) ** 1.25 + .30 * ft * ft + .16 * abs(sin(an * 11 + 2 * noise(x * .5, y * .3, z * .5))) * (.4 + h) + .2 * noise(x * .7, y * .4, z * .7), k = (e - rad) * .75; if (e < rad + 1.8) { if (k < -d + .25) E.calc = 1; d = -smin(-d, k, .35); } continue; } const e = hypot(x - b.x, z - b.z), u = (y - b.m) / (b.h * .5), rad = b.r * (1 + .55 * u * u) + .3 * noise(x * .8, y * .5, z * .8) + bedHard(strat(x, y, z)) * .22; if (y > b.y0 && y < b.y1 && e < rad + 1.4) d = -smin(-d, e - rad, .7); }
+      if (c.cut) for (let n = 0; n < c.cut.length; n++) { const b = c.cut[n], e = b[3] - hypot(x - b[0], y - b[1], z - b[2]); if (e > 0 && d > -e * .5) d = min(d, -.02 - e * .3); }
       if (c.x && !quiet) for (let n = 0; n < c.x.length; n++) { const b = c.x[n]; if (!b.on) continue; const ex = x - b.x, ez = z - b.z, k = max(abs(ex * b.c + ez * b.s) - b.hx, abs(y - b.y) - b.hy, abs(ez * b.c - ex * b.s) - b.hz); if (-k > d) d = -k; }
       for (let n = 0; n < c.b.length; n++) { const b = c.b[n], ex = x - b.x, ey = y - b.y, ez = z - b.z; if (abs(ex) > b.rad + .5 || abs(ey) > b.rad + .5 || abs(ez) > b.rad + .5) continue; const m = b.m, px = abs(ex * m[0] + ey * m[1] + ez * m[2]) - b.a, py = abs(ex * m[3] + ey * m[4] + ez * m[5]) - b.h, pz = abs(ex * m[6] + ey * m[7] + ez * m[8]) - b.b; const k = max(px, py, pz) + .06 * noise(x * 2.1, y * 2.1, z * 2.1); if (-k > d) { d = -k; E.bd = 1; E.calc = 0; } }
     }
@@ -426,6 +427,7 @@ function CaveCore(seedStr, wantPattern, size, again) {
       for (let i = a; i < min(D, a + B); i++) for (let j = b; j < min(D, b + B); j++) for (let k = g; k < min(D, g + B); k++) buf[i + D * (j + D * k)] = sk ? dc : field(ox + i * VX, oy + j * VX, oz + k * VX);
       if (!sk) any = true;
     }
+    const isl = any ? unhang(ci, cj, ck) : null, gm = new Map();
     if (any) {
       const cr = [0, 1, D, D + 1, D * D, D * D + 1, D * D + D, D * D + D + 1], ed = [0, 1, 0, 2, 0, 4, 1, 3, 1, 5, 2, 3, 2, 6, 3, 7, 4, 5, 4, 6, 5, 7, 6, 7]; vid.fill(-1);
       for (let k = 0; k < D - 1; k++) for (let j = 0; j < D - 1; j++) for (let i = 0; i < D - 1; i++) {
@@ -438,12 +440,55 @@ function CaveCore(seedStr, wantPattern, size, again) {
     }
     { const nv = G.p.length / 3, g = new Float32Array(nv * 3), p = G.p, I = G.i; for (let t = 0; t < I.length; t += 3) { const a = I[t] * 3, b = I[t + 1] * 3, d = I[t + 2] * 3, ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[d] - p[a], vy = p[d + 1] - p[a + 1], vz = p[d + 2] - p[a + 2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; for (const k of [a, b, d]) { g[k] += x; g[k + 1] += y; g[k + 2] += z; } }
       for (let i = 0; i < nv; i++) { const k = i * 3, l = hypot(g[k], g[k + 1], g[k + 2]); if (l < 1e-9) continue; const gx = g[k] / l, gy = g[k + 1] / l, gz = g[k + 2] / l, d = gx * G.n[k] + gy * G.n[k + 1] + gz * G.n[k + 2], w = 1 - sstep(.35, .85, d); if (w <= 0) continue; const x = lerp(G.n[k], gx, w), y = lerp(G.n[k + 1], gy, w), z = lerp(G.n[k + 2], gz, w), m = hypot(x, y, z) || 1; G.n[k] = x / m; G.n[k + 1] = y / m; G.n[k + 2] = z / m; G.e[i * 2 + 1] = max(G.e[i * 2 + 1], .5 * w); } }
-    if (c) decorate(c, G, col);
+    const v0 = G.p.length / 3, i0 = G.i.length, chip = c && any ? gravel(G, ci, cj, ck) : null;
+    if (c) { decorate(c, G, col); if (G.i.length > i0) settle(G, v0, i0, ox, oy, oz, ci * N - 1, cj * N - 1, ck * N - 1, gm); }
+    const lod = c && G.i.length > i0 ? tiers(G, v0, i0) : null;
     if (!G.i.length) return null;
     const nv = G.p.length / 3;
     const q = (v, k) => max(-127, min(127, Math.round(v * k))), n8 = new Int8Array(nv * 4), m8 = new Int8Array(nv * 4), e8 = new Uint8Array(nv * 4);
     for (let i = 0; i < nv; i++) { for (let k = 0; k < 3; k++) n8[i * 4 + k] = q(G.n[i * 3 + k], 127); for (let k = 0; k < 4; k++) m8[i * 4 + k] = q(G.m[i * 4 + k], 63.5); e8[i * 4] = max(0, min(255, G.e[i * 2] * 255)); e8[i * 4 + 1] = max(0, min(255, G.e[i * 2 + 1] * 255)); }
-    return { p: new Float32Array(G.p), n: n8, m: m8, e: e8, i: nv > 65535 ? new Uint32Array(G.i) : new Uint16Array(G.i), col: new Float32Array(col) };
+    return { p: new Float32Array(G.p), n: n8, m: m8, e: e8, i: nv > 65535 ? new Uint32Array(G.i) : new Uint16Array(G.i), col: new Float32Array(col), chip: new Float32Array(chip || 0), isl: isl && isl.length ? isl : null, lod };
+  }
+  // noise can leave crumbs of rock hanging in the middle of a passage, touching nothing. Find them and take them out
+  let marks = null, stk = null; const NB = [1, 0, 0, -1, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 1, 0, 0, -1];
+  function unhang(ci, cj, ck) {
+    const D3 = D * D * D, big = 140, out = []; marks = marks || new Uint8Array(D3); stk = stk || new Int32Array(D3); marks.fill(0);
+    for (let s = 0; s < D3; s++) { if (marks[s] || buf[s] < 0) continue; let n = 0, h = 0, edge = false; stk[n++] = s; marks[s] = 1;
+      while (h < n) { const u = stk[h++], x = u % D, y = floor(u / D) % D, z = floor(u / (D * D)); if (!x || !y || !z || x === D - 1 || y === D - 1 || z === D - 1) edge = true; for (let k = 0; k < 18; k += 3) { const a = x + NB[k], b = y + NB[k + 1], c = z + NB[k + 2]; if (a < 0 || b < 0 || c < 0 || a >= D || b >= D || c >= D) continue; const v = a + D * (b + D * c); if (!marks[v] && buf[v] >= 0) { marks[v] = 1; stk[n++] = v; } } }
+      if (n > big) continue; const g = [ci * N - 1, cj * N - 1, ck * N - 1], cells = []; for (let i = 0; i < n; i++) { const u = stk[i]; cells.push([g[0] + u % D, g[1] + floor(u / D) % D, g[2] + floor(u / (D * D))]); }
+      if (edge) { const seen = new Set(cells.map(q => q.join())); for (let i = 0; i < cells.length && cells.length <= big; i++) for (let k = 0; k < 18; k += 3) { const q = [cells[i][0] + NB[k], cells[i][1] + NB[k + 1], cells[i][2] + NB[k + 2]], id = q.join(); if (seen.has(id)) continue; seen.add(id); if (field(q[0] * VX, q[1] * VX, q[2] * VX) >= 0) cells.push(q); } if (cells.length > big) continue; }
+      for (let i = 0; i < n; i++) buf[stk[i]] = -.22; const m = [0, 0, 0]; for (const q of cells) for (let k = 0; k < 3; k++) m[k] += q[k] * VX / cells.length; let R0 = 0; for (const q of cells) R0 = max(R0, hypot(q[0] * VX - m[0], q[1] * VX - m[1], q[2] * VX - m[2])); out.push([m[0], m[1], m[2], R0 + .26]); }
+    return out;
+  }
+  // big ornaments first, then hand-sized, then the tiny ones, so the page can leave the small stuff out when it is far away
+  function tiers(G, v0, i0) {
+    const I = G.i, p = G.p, m = p.length / 3 - v0, up = new Int32Array(m); for (let i = 0; i < m; i++) up[i] = i; const f = i => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }; for (let t = i0; t < I.length; t += 3) { const a = f(I[t] - v0); up[f(I[t + 1] - v0)] = a; up[f(I[t + 2] - v0)] = a; }
+    const b = new Float32Array(m * 6); for (let i = 0; i < m; i++) for (let k = 0; k < 3; k++) { b[i * 6 + k] = 1e9; b[i * 6 + 3 + k] = -1e9; } for (let i = 0; i < m; i++) { const q = f(i) * 6; for (let k = 0; k < 3; k++) { const v = p[(i + v0) * 3 + k]; if (v < b[q + k]) b[q + k] = v; if (v > b[q + 3 + k]) b[q + 3 + k] = v; } }
+    const T = [[], [], []]; for (let t = i0; t < I.length; t += 3) { const q = f(I[t] - v0) * 6, s = hypot(b[q + 3] - b[q], b[q + 4] - b[q + 1], b[q + 5] - b[q + 2]); T[s > .5 ? 0 : s > .15 ? 1 : 2].push(I[t], I[t + 1], I[t + 2]); } let w = i0; for (const a of T) for (const v of a) I[w++] = v; return [i0 + T[0].length, i0 + T[0].length + T[1].length];
+  }
+  // the page is told what was taken out, so nobody bumps into it
+  function carve(a) { for (const q of a) for (let i = floor((q[0] - q[3]) / CS); i <= floor((q[0] + q[3]) / CS); i++) for (let j = floor((q[1] - q[3]) / CS); j <= floor((q[1] + q[3]) / CS); j++) for (let k = floor((q[2] - q[3]) / CS); k <= floor((q[2] + q[3]) / CS); k++) { const c = grid.get(key(i, j, k)); if (!c) continue; if (!c.cut) c.cut = []; if (!c.cut.some(o => o[0] === q[0] && o[1] === q[1] && o[2] === q[2])) c.cut.push(q); } }
+  // loose chips and pebbles, laid on the very triangles you see
+  function gravel(G, ci, cj, ck) {
+    const r = rng(key(ci, cj, ck) * 31 ^ seed), o = [], p = G.p, n = G.i.length; for (let t = 0; t < n; t += 3) { const a = G.i[t] * 3, b = G.i[t + 1] * 3, c = G.i[t + 2] * 3; if (p[a + 1] > -7.5) continue; const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2], nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = hypot(nx, ny, nz); if (l < 1e-6 || abs(ny) < .80 * l || G.n[a + 1] < .6) continue;
+      const q = noise(p[a] * .34, p[a + 1] * .3 + 5, p[a + 2] * .34), want = l * .5 * (2.6 + 9 * sstep(-.1, .55, q) + (G.m[G.i[t] * 4] < -.1 ? 3 : 0)); for (let k = floor(want + r()); k > 0; k--) { let u = r(), v = r(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const e = r(), sg = ny < 0 ? -1 : 1; o.push(p[a] + ux * u + vx * v, p[a + 1] + uy * u + vy * v, p[a + 2] + uz * u + vz * v, .016 + .022 * r() + .10 * e ** 5, nx / l * sg, nz / l * sg, r()); if (o.length >= 7 * 640) return o; } }
+    return o;
+  }
+  // The drawn rock is a coarser shape than the exact one everything was measured against, so ornaments could hang a finger's width
+  // off it. Find each one that touches nothing and push it home; drop any whose rock is not there at all
+  function settle(G, v0, i0, ox, oy, oz, gi, gj, gk, gm) {
+    const p = G.p, I = G.i, nv = p.length / 3, m = nv - v0, up = new Int32Array(m); for (let i = 0; i < m; i++) up[i] = i; const f = i => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }; for (let t = i0; t < I.length; t += 3) { const a = f(I[t] - v0); up[f(I[t + 1] - v0)] = a; up[f(I[t + 2] - v0)] = a; }
+    const S = (i, j, k) => { if (i >= 0 && j >= 0 && k >= 0 && i < D && j < D && k < D) return buf[i + D * (j + D * k)]; const q = (i + 40) + 200 * ((j + 40) + 200 * (k + 40)); let v = gm.get(q); if (v === undefined) gm.set(q, v = field((gi + i) * VX, (gj + j) * VX, (gk + k) * VX)); return v; };
+    const g = (x, y, z) => { x = (x - ox) / VX; y = (y - oy) / VX; z = (z - oz) / VX; const i = floor(x), j = floor(y), k = floor(z), u = x - i, v = y - j, w = z - k, L4 = (a, b, c, d) => (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v; return L4(S(i, j, k), S(i + 1, j, k), S(i, j + 1, k), S(i + 1, j + 1, k)) * (1 - w) + L4(S(i, j, k + 1), S(i + 1, j, k + 1), S(i, j + 1, k + 1), S(i + 1, j + 1, k + 1)) * w; };
+    const C = new Map(); for (let i = 0; i < m; i++) { const q = f(i); let o = C.get(q); if (!o) C.set(q, o = { v: [], mx: -99, at: 0, b: [1e9, 1e9, 1e9, -1e9, -1e9, -1e9] }); const n = (i + v0) * 3; o.v.push(n); for (let k = 0; k < 3; k++) { if (p[n + k] < o.b[k]) o.b[k] = p[n + k]; if (p[n + k] > o.b[k + 3]) o.b[k + 3] = p[n + k]; } if (o.mx < .012) { const d = g(p[n], p[n + 1], p[n + 2]); if (d > o.mx) { o.mx = d; o.at = n; } } }
+    let on = [], off = []; for (const o of C.values()) (o.mx >= .001 ? on : off).push(o); if (!off.length) return;
+    const by = (a, b) => { const X = a.v.length < b.v.length ? a : b, Y = X === a ? b : a, B = X.b, M = min(.03, .011 + .16 * min(B[3] - B[0], B[4] - B[1], B[5] - B[2])), M2 = M * M; for (let k = 0; k < 3; k++) if (B[k] > Y.b[k + 3] + M || Y.b[k] > B[k + 3] + M) return false; for (const i of X.v) { if (p[i] < Y.b[0] - M || p[i] > Y.b[3] + M || p[i + 1] < Y.b[1] - M || p[i + 1] > Y.b[4] + M || p[i + 2] < Y.b[2] - M || p[i + 2] > Y.b[5] + M) continue; for (const j of Y.v) { const x = p[i] - p[j], y = p[i + 1] - p[j + 1], z = p[i + 2] - p[j + 2]; if (x * x + y * y + z * z < M2) return true; } } return false; };
+    // things fixed to something that is fixed are fine: a bead on a knob, a drip on a shield
+    for (let front = on; front.length && off.length;) { const nx = [], rest = []; for (const o of off) (front.some(a => by(o, a)) ? nx : rest).push(o); front = nx; off = rest; }
+    const gone = new Set(); while (off.length) { const grp = [off.pop()]; for (let i = 0; i < grp.length; i++) for (let j = off.length - 1; j >= 0; j--) if (by(grp[i], off[j])) grp.push(...off.splice(j, 1));
+      let b = grp[0]; for (const o of grp) if (o.mx > b.mx) b = o; let x = p[b.at], y = p[b.at + 1], z = p[b.at + 2]; const X = x, Y = y, Z = z; let d = b.mx, k = 0; for (; k < 7 && d < .006; k++) { const e = .05, a = g(x + e, y, z) - g(x - e, y, z), q = g(x, y + e, z) - g(x, y - e, z), w = g(x, y, z + e) - g(x, y, z - e), l = hypot(a, q, w); if (l < 1e-5) break; const st = min(.2, (.012 - d) / (l / (2 * e))) / l; x += a * st; y += q * st; z += w * st; d = g(x, y, z); }
+      const mv = hypot(x - X, y - Y, z - Z); if (d < 0 || mv > .42) { for (const o of grp) for (const i of o.v) gone.add(i / 3); continue; } for (const o of grp) for (const i of o.v) { p[i] += x - X; p[i + 1] += y - Y; p[i + 2] += z - Z; } }
+    if (gone.size) { let w = i0; for (let t = i0; t < I.length; t += 3) if (!gone.has(I[t])) { I[w++] = I[t]; I[w++] = I[t + 1]; I[w++] = I[t + 2]; } I.length = w; }
   }
   function quad(G, a, b, c, d, f) { if (a < 0 || b < 0 || c < 0 || d < 0) return; f ? G.i.push(a, b, c, a, c, d) : G.i.push(a, c, b, a, d, c); }
   function dayAt(x, y, z, ent, lnd) { if (lnd) return 1; let v = 0; if (sky) { const d = hypot(x - sky.x, z - sky.z); if (sky.r > 3) { if (d < 26) v = exp(-max(0, -y - 2.5) / 26) * exp(-max(0, d - sky.r) / 4.2); } else if (d < 14) v = exp(-max(0, -y - 2.5) / 10) * exp(-max(0, d - sky.r) / 2.4); } if (mine) { const d = hypot(x - mine.x, z - mine.z); if (d < 9) v = max(v, exp(-max(0, -y - .5) / 4.5) * exp(-max(0, d - 1.1) / 1.3)); } if (!ent) return v; return max(v, exp(-max(0, hypot(x, y + 5, z) - 8.5) / 6.5)); }
@@ -578,6 +623,6 @@ function CaveCore(seedStr, wantPattern, size, again) {
   }
 
   const box = nodes.reduce((b, n) => [min(b[0], n.x), max(b[1], n.x), min(b[2], n.z), max(b[3], n.z), min(b[4], n.y)], [0, 0, 0, 0, 0]);
-  return { seed: seedStr, pattern, mazeKinds, dipAz, dip, J1, J2, flow, L, WT, P, rooms, shafts, streams, nodes, adj, total, finds, grid, key, CS, land, field, E, normal, ray, water, build, ent, box, sumps, DOL, rivers, current, sky, backs, src, haz, mine, pit, lad, solid, LX: X ? LX : null, X: X && [X[0].id, X[1].id], high: HS ? HS.id : null, style, biv, size: V5 ? 5 : V4 ? 4 : V3 ? 3 : BIG ? 2 : 1 };
+  return { seed: seedStr, pattern, mazeKinds, dipAz, dip, J1, J2, flow, L, WT, P, rooms, shafts, streams, nodes, adj, total, finds, grid, key, CS, land, field, E, normal, ray, water, build, carve, ent, box, sumps, DOL, rivers, current, sky, backs, src, haz, mine, pit, lad, solid, LX: X ? LX : null, X: X && [X[0].id, X[1].id], high: HS ? HS.id : null, style, biv, size: V5 ? 5 : V4 ? 4 : V3 ? 3 : BIG ? 2 : 1 };
 }
 if (typeof module !== 'undefined') module.exports = CaveCore;

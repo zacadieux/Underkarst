@@ -1,6 +1,6 @@
 {
- "build": 10200,
- "version": "1.2.0",
- "notes": "Caves spread twice as wide, streams run unbroken to the river, better flowing water and ground detail, unlimited supplies option, endless spray paint, full-screen map, no more white cave ends",
- "web": { "file": "underkarst-1.2.0.zip", "sha256": "15e05294776e1e74b4c0809fa72c20ee77920022d70ab349a7249c15a23a433c" }
+ "build": 10300,
+ "version": "1.3.0",
+ "notes": "Full game controller support, a new swimming stroke, softer and more realistic lighting, a better player model, water that joins up and backs into side passages, clearer ice, and no more floating objects.",
+ "web": { "file": "underkarst-1.3.0.zip", "sha256": "85a8de77de79a8c5cc14d9d25168816438828366075618d46a9bcd2791236092" }
 }
