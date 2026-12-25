@@ -13,7 +13,7 @@
       slabs. Old dry levels have had the longest to grow stalactites.
    Distances are metres, y is up. The field is negative in air, positive in rock. */
 function CaveCore(seedStr, wantPattern, size, again) {
-  'use strict'; const BIG = size >= 2, V3 = size >= 3, V4 = size >= 4, GX = BIG ? 1.76 : 1;                 // sizes 1 to 3 are older layouts, kept so saved maps stay true
+  'use strict'; const BIG = size >= 2, V3 = size >= 3, V4 = size >= 4, V5 = size >= 5, GX = BIG ? 1.76 : 1;                 // sizes 1 to 4 are older layouts, kept so saved maps stay true
   const { sin, cos, abs, min, max, floor, sqrt, hypot, PI, exp, atan2 } = Math, TAU = PI * 2;
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
   const sstep = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
@@ -36,7 +36,7 @@ function CaveCore(seedStr, wantPattern, size, again) {
   // ---------- geology
   const dipAz = R() * TAU, dip = rr(1.5, 8) * deg, tdx = Math.tan(dip) * cos(dipAz), tdz = Math.tan(dip) * sin(dipAz);
   const J1 = R() * PI, J2 = J1 + rr(62, 95) * deg;
-  const flow = dipAz + (R() < .5 ? -1 : 1) * rr(35, 80) * deg;
+  const flow = dipAz + (R() < .5 ? -1 : 1) * rr(35, 80) * deg, flow0 = flow;
   const strat = (x, y, z) => y + tdx * x + tdz * z;            // height within the stack of beds
   const BN = 1024, BS = .1, bedTab = new Float32Array(BN), bedTopTab = new Float32Array(BN);
   { let i = 0; const raw = new Float32Array(BN); while (i < BN) { const th = min(BN - i, floor(rr(4, 19))), h = R() * 2 - 1; for (let j = 0; j < th; j++) { raw[i + j] = h; bedTopTab[i + j] = i * BS; } i += th; } for (let i = 0; i < BN; i++) bedTab[i] = (raw[(i + BN - 1) % BN] + raw[i] * 2 + raw[(i + 1) % BN]) / 4; }
@@ -84,7 +84,9 @@ function CaveCore(seedStr, wantPattern, size, again) {
   { const e = end(ent); e.f = L[0]; }
 
   const cuts = [rr(1.4, 3.2), rr(1.2, 1.7), 0];
-  function trunk(k, x, z, dn, up, o) { const Y = o && o.y || L[k];
+  // size 5: each level found its own way through the hill, so the levels fan out instead of lying in one strip, and side passages run further
+  const fanS = V5 ? (hash(seedStr + 'fan') & 1 ? 1 : -1) : 0, FAN = [.62, -.72, -.10, .55].map((v, i) => v * fanS * (.85 + .3 * ((hash(seedStr + i) % 100) / 100))), WB = V5 ? 1.75 : 1;
+  function trunk(k, x, z, dn, up, o) { const flow = flow0 + (V5 ? FAN[o ? 3 : k] : 0); if (V5) { dn *= .92; up *= .92; } const Y = o && o.y || L[k];
     const ctrl = R() < .5 ? 'joint' : 'bed', amp = k ? 0 : rr(.6, 1.5), ph = R() * TAU, wide = ctrl === 'bed';
     const stair = d => { const s = 24, a = abs(d) / s, n = floor(a); return Math.sign(d) * .72 * (n + sstep(.8, 1, a - n)); };
     const lv = (d) => Y - (k === 1 ? stair(d) : 0) + amp * (sin(d / 30 * TAU / 2 + ph) - sin(ph));
@@ -106,11 +108,11 @@ function CaveCore(seedStr, wantPattern, size, again) {
     return { x, z, f };
   }
   function tribs(tr, n, k) {
-    const out = [];
+    const out = [], a0 = tr.pts[0], a1 = tr.pts[tr.pts.length - 1], hd = V5 ? tr.main ? atan2(a1.z - a0.z, a1.x - a0.x) + (tr.up ? PI : 0) : flow0 : flow0;
     for (let i = 0; i < n; i++) {
       let j = clamp(2 + floor((i + .2 + R() * .6) / n * (tr.pts.length - 3)), 1, tr.pts.length - 2); while (j > 1 && (tr.pts[j].sump || tr.pts[j + 1].sump || tr.pts[j - 1].sump)) j--; const q = tr.pts[j], side = i % 2 ? 1 : -1, ctrl = R() < .55 ? 'joint' : 'bed';
-      const len = rr(26, 90), big = rr(.72, 1.15), small = rr(.76, .92), wide = R() < .5 ? 1.5 : .95;
-      const t = add('Side passage', k, walk(q.x, q.z, k === 2 ? WT - .1 : q.f, flow + PI + side * rr(35, 75) * deg, len, { ctrl, w0: big * wide, w1: small * wide, h0: big, h1: small * 1.05, slope: rr(.02, .1), fill: .62 }), { decor: [.85, .5, .08][k] * rr(.6, 1.1), sed: rr(.4, 1), scal: rr(.2, .8), wet: [.15, .3, .6][k], led: .5 });
+      const len = rr(26, 90) * WB, big = rr(.72, 1.15), small = rr(.76, .92), wide = R() < .5 ? 1.5 : .95;
+      const t = add('Side passage', k, walk(q.x, q.z, k === 2 ? WT - .1 : q.f, V5 ? hd + PI + side * rr(58, 92) * deg : flow + PI + side * rr(35, 75) * deg, len, { ctrl, w0: big * wide, w1: small * wide, h0: big, h1: small * 1.05, slope: rr(.02, .1) / WB, fill: .62 }), { decor: [.85, .5, .08][k] * rr(.6, 1.1), sed: rr(.4, 1), scal: rr(.2, .8), wet: [.15, .3, .6][k], led: .5 });
       out.push(t); const e = end(t), w = R();
       if (w < .34) { const s = rr(3, 5.5); room(e.x, e.z, e.f, s * 1.3, s, s * .8, { decor: 1, lvl: k, name: 'Grotto', grotto: true, wet: .4 }); }
       else if (w < .55) shaft(e.x, e.z, e.f + rr(8, 15), e.f, rr(1.4, 2.3), k, { dome: true });
@@ -576,6 +578,6 @@ function CaveCore(seedStr, wantPattern, size, again) {
   }
 
   const box = nodes.reduce((b, n) => [min(b[0], n.x), max(b[1], n.x), min(b[2], n.z), max(b[3], n.z), min(b[4], n.y)], [0, 0, 0, 0, 0]);
-  return { seed: seedStr, pattern, mazeKinds, dipAz, dip, J1, J2, flow, L, WT, P, rooms, shafts, streams, nodes, adj, total, finds, grid, key, CS, land, field, E, normal, ray, water, build, ent, box, sumps, DOL, rivers, current, sky, backs, src, haz, mine, pit, lad, solid, LX: X ? LX : null, X: X && [X[0].id, X[1].id], high: HS ? HS.id : null, style, biv, size: V4 ? 4 : V3 ? 3 : BIG ? 2 : 1 };
+  return { seed: seedStr, pattern, mazeKinds, dipAz, dip, J1, J2, flow, L, WT, P, rooms, shafts, streams, nodes, adj, total, finds, grid, key, CS, land, field, E, normal, ray, water, build, ent, box, sumps, DOL, rivers, current, sky, backs, src, haz, mine, pit, lad, solid, LX: X ? LX : null, X: X && [X[0].id, X[1].id], high: HS ? HS.id : null, style, biv, size: V5 ? 5 : V4 ? 4 : V3 ? 3 : BIG ? 2 : 1 };
 }
 if (typeof module !== 'undefined') module.exports = CaveCore;

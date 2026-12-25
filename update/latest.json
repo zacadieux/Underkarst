@@ -1,6 +1,6 @@
 {
- "build": 10100,
- "version": "1.1.0",
- "notes": "Wind-up emergency torch, new start menu, deeper caves with six levels, caves modelled on real systems, abandoned mines, better rivers and a new campsite",
- "web": { "file": "underkarst-1.1.0.zip", "sha256": "1e93bb51256c002c7935ec0c686677dff210d23990f4589b8a28f2f039c50ded" }
+ "build": 10200,
+ "version": "1.2.0",
+ "notes": "Caves spread twice as wide, streams run unbroken to the river, better flowing water and ground detail, unlimited supplies option, endless spray paint, full-screen map, no more white cave ends",
+ "web": { "file": "underkarst-1.2.0.zip", "sha256": "15e05294776e1e74b4c0809fa72c20ee77920022d70ab349a7249c15a23a433c" }
 }
