@@ -1,6 +1,6 @@
 # Underkarst
 
-A first-person 3D caving game in realistic limestone caves. Every name grows a different cave, formed the way real ones are: rock beds and joints steer the passages, the water table drops over time, and streams cut down through three levels to a river.
+A first-person 3D caving game in realistic limestone caves. Every name grows a different cave, formed the way real ones are: rock beds and joints steer the passages, the water table drops over time, and streams cut down through six levels to a river. Some are modelled on real systems such as the deep caves of Abkhazia, and some hold an abandoned mine.
 
 Survey passages, photograph formations, rig ropes, use the grapple and climbing picks, mark your way with spray paint, and get back to camp to cash in. The map starts black and fills in as you explore.
 

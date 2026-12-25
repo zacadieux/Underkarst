@@ -1,6 +1,6 @@
 {
- "build": 10000,
- "version": "1.0.0",
- "notes": "Underkarst joins the launcher, playable offline",
- "web": { "file": "underkarst-1.0.0.zip", "sha256": "910a0e41bca40168c07c924585bf63e08ec274467a6cdb6babd1f1c1774fa307" }
+ "build": 10100,
+ "version": "1.1.0",
+ "notes": "Wind-up emergency torch, new start menu, deeper caves with six levels, caves modelled on real systems, abandoned mines, better rivers and a new campsite",
+ "web": { "file": "underkarst-1.1.0.zip", "sha256": "1e93bb51256c002c7935ec0c686677dff210d23990f4589b8a28f2f039c50ded" }
 }
