@@ -1,6 +1,6 @@
 {
- "build": 10300,
- "version": "1.3.0",
- "notes": "Full game controller support, a new swimming stroke, softer and more realistic lighting, a better player model, water that joins up and backs into side passages, clearer ice, and no more floating objects.",
- "web": { "file": "underkarst-1.3.0.zip", "sha256": "85a8de77de79a8c5cc14d9d25168816438828366075618d46a9bcd2791236092" }
+ "build": 10301,
+ "version": "1.3.1",
+ "notes": "Fixed the black barcode-like marks on cave walls. Flint now shows as rounded lumps.",
+ "web": { "file": "underkarst-1.3.1.zip", "sha256": "c0565307f317bc2d66f562af6232839955f97d8639d41a962e62437434f70d45" }
 }
