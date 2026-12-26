@@ -1,6 +1,6 @@
 {
- "build": 10400,
- "version": "1.4.0",
- "notes": "Water reflects the cave, runs clear in the shallows and deepens to green. Waterfalls splash where they land. Camp 2 no longer floods.",
- "web": { "file": "underkarst-1.4.0.zip", "sha256": "6d0efe0747639f3893148b4c74ca14cbe2cd65e74ddb5ba6fd4c9d8f7d61d3d9" }
+ "build": 10500,
+ "version": "1.5.0",
+ "notes": "Cave water is now one connected sheet with natural shorelines. Your own arms hold the rope. Runs faster and smoother.",
+ "web": { "file": "underkarst-1.5.0.zip", "sha256": "46b2d915aaed691a0a1deec1e61abc2fa4b3947ab9123df1f90ecb0e2522b360" }
 }
