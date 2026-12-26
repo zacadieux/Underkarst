@@ -1,6 +1,8 @@
 {
- "build": 10500,
- "version": "1.5.0",
- "notes": "Cave water is now one connected sheet with natural shorelines. Your own arms hold the rope. Runs faster and smoother.",
- "web": { "file": "underkarst-1.5.0.zip", "sha256": "46b2d915aaed691a0a1deec1e61abc2fa4b3947ab9123df1f90ecb0e2522b360" }
+ "build": 10600,
+ "version": "1.6.0",
+ "notes": "Underkarst now runs as a desktop program from the launcher instead of in the browser: a Windows program on Windows, and a normal Ubuntu package on Ubuntu (the launcher asks for your password to install it). Your caves carry over, and the browser version is still under Options > Play in.",
+ "web": { "file": "underkarst-1.6.0.zip", "sha256": "3c0aae4dc428e5d91dbde83ed2bbc48cd1843fe1b34d18012e4ad137c7572ce3" },
+ "windows": { "file": "Underkarst-1.6.0-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.6.0-windows.zip", "sha256": "2bddbfef1e779871f6989381578a2df009d0b7b7d40e5d2ac1b3a0217ce63204", "exec": "Underkarst/Underkarst.exe" },
+ "linuxSystem": { "file": "underkarst_1.6.0_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.6.0_amd64.deb", "sha256": "48a62bc5f4a659a99f4a1ff347f321bd3110a6ee398e714f2dfdfef88543ce82", "exec": "/usr/bin/underkarst" }
 }

@@ -1,0 +1,6 @@
+// give the Windows program its own icon and name: node winicon.js <exe> <ico> <version> <resedit folder>
+const fs = require('fs'), [, , exe, ico, ver, mod] = process.argv;
+(async () => { const R = await import(require('url').pathToFileURL(require('path').join(mod, 'dist/index.js'))), x = R.NtExecutable.from(fs.readFileSync(exe), { ignoreCert: true }), r = R.NtExecutableResource.from(x);
+  const g = R.Resource.IconGroupEntry.fromEntries(r.entries), f = R.Data.IconFile.from(fs.readFileSync(ico)); for (const q of g) R.Resource.IconGroupEntry.replaceIconsForResource(r.entries, q.id, q.lang, f.icons.map(i => i.data));
+  const v = R.Resource.VersionInfo.fromEntries(r.entries)[0], n = [...ver.split('.').map(Number), 0, 0, 0].slice(0, 4); v.setFileVersion(...n, 1033); v.setProductVersion(...n, 1033); v.setStringValues({ lang: 1033, codepage: 1200 }, { FileDescription: 'Underkarst', ProductName: 'Underkarst', CompanyName: 'Cadieux Carpentry LLC', LegalCopyright: 'Cadieux Carpentry LLC', InternalName: 'Underkarst', OriginalFilename: 'Underkarst.exe' }); v.outputToResourceEntries(r.entries);
+  r.outputResource(x); fs.writeFileSync(exe, Buffer.from(x.generate())); console.log('icons', g.length, v.getStringValues({ lang: 1033, codepage: 1200 }).ProductName); })().catch(e => { console.error(e); process.exit(1); });

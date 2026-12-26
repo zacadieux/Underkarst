@@ -9,6 +9,7 @@ Part of **Cadieux Creations**. Install and update it from the launcher ([zacadie
 - `app/` is the whole game: plain HTML and JavaScript, no build step, everything bundled so it plays offline.
   - `core.js` generates the cave, and also runs in web workers.
   - `game.js` is everything else: drawing, movement, tools, water, camp and menus.
+- `desktop/` turns `app/` into the Ubuntu and Windows programs (Electron). `desktop/build.sh 1.0.1 out` builds both without publishing. Finished builds live on the `builds` branch.
 - `cover.png` is the picture the launcher shows.
 
 To run it without the launcher, serve the folder and open the address it prints: `cd app && python3 -m http.server`.
@@ -20,6 +21,8 @@ The launcher installs Underkarst from `update/latest.json` in this repo. To ship
 1. Change the files in `app/`.
 2. Run `./publish-update.sh 1.0.1 "What changed"` with the next version number.
 3. Commit and push.
+
+The launcher runs the Ubuntu or Windows program by default; the browser version is under Options > Play in. Both share the same saves.
 
 Launchers pick it up within about 30 minutes, or right away with **Check for updates**, and install it automatically when auto-update is on. Saves stay between updates.
 
