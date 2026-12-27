@@ -148,7 +148,7 @@ function CaveCore(seedStr, wantPattern, size, again) {
   // a passage changes character along its length as it crosses different beds: tube, low bedding plane, tall rift, wide gallery
   const shape = a => { let left = 0, m = [1, 1]; const M = a.map(() => { if (left-- <= 0) { left = 2 + floor(R() * 5); const r = R(); m = r < .34 ? [1, 1] : r < .56 ? [1.75, .74] : r < .78 ? [.7, 1.55] : [1.4, 1.35]; } return m; }); a.forEach((p, i) => { if (!i) return; const u = M[i - 1], v = M[i], w = M[min(a.length - 1, i + 1)]; p.rx = max(.8, p.rx * (u[0] + v[0] * 2 + w[0]) / 4); p.ry = max(.86, p.ry * (u[1] + v[1] * 2 + w[1]) / 4); }); };
   T[0] = trunk(0, e0.x, e0.z, rr(120, 165) * sz, rr(55, 90) * sz); T[0].forEach(p => shape(p.pts));
-  const c0 = floor(T[0][0].pts.length * rr(.3, .42)), l0 = link(T[0][0], c0, 0); const n0 = P.length;
+  const c0 = floor(T[0][0].pts.length * rr(.3, .42)), l0 = link(T[0][0], c0, 0);
   T[1] = trunk(1, l0.x, l0.z, rr(130, 175) * sz, rr(70, 110) * sz); T[1].forEach(p => shape(p.pts));
   const c1 = floor(T[1][0].pts.length * rr(.3, .42)), l1 = link(T[1][0], c1, 1, V4 ? LX - cuts[1] : 0);
   // size 4: the stream has cut another whole level between the middle gallery and today's river
@@ -280,9 +280,9 @@ function CaveCore(seedStr, wantPattern, size, again) {
         if (abs(dh) < d * .26) { pts = bend(a.v, b.v, a.v.f, b.v.f, k); if (!open(pts, from && from.q || a.p, b.p, a.p)) continue; }
         else if (abs(dh) > 6 && abs(dh) < 27 && !from) { const up = dh < 0 ? a : b, dn = dh < 0 ? b : a, r = xr(1.2, 1.6); if (hit(dn.v.x, dn.v.z, dn.v.f + 3.4, up.v.f + 3.6, r + 1.1)) continue; pts = bend(up.v, dn.v, up.v.f, up.v.f + .1, k); if (!open(pts, up.p, null)) continue; sh = [dn.v.x, dn.v.z, up.v.f + xr(2.2, 3.6), dn.v.f + .05, r, up.p.lvl, { lip: up.v.f, back: true }]; } else continue;
         const hiP = sh && dh > 0 ? b : a, p = lay(k, hiP.p, pts, { loop: true }); if (sh) regS(shaft(...sh)); taken.push([a.v.x, a.v.z, a.v.f], [b.v.x, b.v.z, b.v.f]); per[a.p.id] = (per[a.p.id] || 0) + 1; per[b.p.id] = (per[b.p.id] || 0) + 1; return p; } return null; };
-      let nl = 0; for (let i = 0; i < 26; i++) if (back(null, 13, 50, 2500)) nl++;
+      for (let i = 0; i < 26; i++) back(null, 13, 50, 2500);
       // and ways on: a squeeze that opens into chambers nobody has mapped, with their own passages leading off
-      const area = []; for (let g = 0, S0 = small(); g < 900 && area.length < 8; g++) { const a = pick1(S0), w = a && a.p.pts[a.i + 1]; if (!a || (per[a.p.id] || 0) > 2 || !free(a.v.x, a.v.z, a.v.f, 9) || area.some(q => hypot(q.x - a.v.x, q.z - a.v.z) < 34 && abs(q.f - a.v.f) < 12)) continue; const l = hypot(w.x - a.v.x, w.z - a.v.z) || 1, sd = rX() < .5 ? -1 : 1, hd = atan2((w.x - a.v.x) * sd, -(w.z - a.v.z) * sd) + xr(-.5, .5), k = form(), pts = walk(a.v.x, a.v.z, a.v.f, hd, xr(20, 48), { ctrl: rX() < .5 ? 'joint' : 'bed', w0: k[1], w1: k[1] * 1.1, h0: k[2], h1: k[2] * 1.1, slope: xr(.02, .09), fill: k[3], step: 3.2 }); if (!open(pts, a.p)) continue;
+      const area = []; for (let g = 0, S0 = small(); g < 900 && area.length < 8; g++) { const a = pick1(S0), w = a && a.p.pts[a.i + 1]; if (!a || (per[a.p.id] || 0) > 2 || !free(a.v.x, a.v.z, a.v.f, 9) || area.some(q => hypot(q.x - a.v.x, q.z - a.v.z) < 34 && abs(q.f - a.v.f) < 12)) continue; const sd = rX() < .5 ? -1 : 1, hd = atan2((w.x - a.v.x) * sd, -(w.z - a.v.z) * sd) + xr(-.5, .5), k = form(), pts = walk(a.v.x, a.v.z, a.v.f, hd, xr(20, 48), { ctrl: rX() < .5 ? 'joint' : 'bed', w0: k[1], w1: k[1] * 1.1, h0: k[2], h1: k[2] * 1.1, slope: xr(.02, .09), fill: k[3], step: 3.2 }); if (!open(pts, a.p)) continue;
         const e = pts[pts.length - 1], o = pts[pts.length - 2], el = hypot(e.x - o.x, e.z - o.z) || 1, dx = (e.x - o.x) / el, dz = (e.z - o.z) / el, A = xr(5, 9), B = A * xr(.62, .85), H = xr(4, 7.5), x = e.x + dx * A * .75, z = e.z + dz * A * .75; if (hypot(x, z) < 26 || [-.6, 0, .6].some(u => hit(x + dx * A * u, z + dz * A * u, e.f - 1.2, e.f + H * 1.3, B + 1.4))) continue; pts.push(Object.assign({}, e, { x: lerp(e.x, x, .5), z: lerp(e.z, z, .5), rx: 1, ry: .9, fl: .6 }), Object.assign({}, e, { x, z, rx: 1, ry: .9, fl: .6 })); const p = lay(k, a.p, pts), q = room(x, z, e.f, A, B, H, Object.assign({ rot: atan2(dz, dx), decor: a.p.lvl < 1 ? xr(.7, 1) : xr(.3, .8), lvl: p.lvl, name: 'Hidden chamber', grotto: true, off: true, wet: .35 }, p.zone != null ? { zone: p.zone } : {})); regR(q); GR.forEach(L => { const t = L[L.length - 1]; if (t && !t.p && !t.h && t.x === q.x && t.z === q.z) t.q = q; }); area.push(q); taken.push([a.v.x, a.v.z, a.v.f]); per[a.p.id] = (per[a.p.id] || 0) + 1;
         let made = 0; for (let t = 0; t < 46 && made < 3; t++) { const an = atan2(dz, dx) + xr(-2.2, 2.2), sx = x, sz = z, k2 = form(), c = { x: sx, z: sz, f: e.f }; if (area.some(q => q.ex && q.ex.some(u => q.x === x && abs(sin((u - an) / 2)) < .35))) continue;
           if (made === 0 && t < 26) { const r = back({ v: c, p: p, i: 0, q }, 12, 46, 220); if (r) { made++; (q.ex || (q.ex = [])).push(an); q.tie = true; } continue; }
@@ -320,7 +320,7 @@ function CaveCore(seedStr, wantPattern, size, again) {
   const E = { pass: null, room: null, fl: 0, loc: 1, calc: 0, land: 0, w: 1, bd: 0 };
   const smin = (a, b, k) => { const h = max(k - abs(a - b), 0) / k; return min(a, b) - h * h * k * .25; };
   // every passage and room gets its own habit, from its own random stream so the layout never shifts
-  const JX = -sin(J1), JZ = cos(J1), KX = -sin(J2), KZ = cos(J2), R2 = rng(seed ^ 0x51ed27);
+  const JX = -sin(J1), JZ = cos(J1), R2 = rng(seed ^ 0x51ed27);
   for (const p of P) { if (V3 && !p.ent && !p.mine && !p.river) { p.chan = R2() < .5 ? .32 + R2() * .4 : 0; p.notch = !p.stream && p.lvl % 1 === 0 && R2() < .55 ? .75 + R2() * .7 : 0; p.bnk = !p.stream && !p.maze && R2() < .6 ? (R2() < .5 ? -1 : 1) * (.3 + R2() * .3) : 0; } if (p.mine) { p.pk = p.slot = p.look = 0; continue; } p.pk = p.ent ? .2 : p.maze ? .9 : R2() < .45 ? .4 + R2() * .8 : .15; p.slot = R2() < .5 ? .5 + R2() * .5 : 0; p.look = floor(R2() * 7); }
   for (const r of rooms) { r.pk = r.name === 'Spongework' ? 1.2 : r.bd ? 0 : R2() * .7; r.slot = r.bd ? 0 : R2() < .5 ? .8 : 0; r.look = r.goal ? 5 : floor(R2() * 7); }
   function field(x, y, z) {
@@ -403,7 +403,7 @@ function CaveCore(seedStr, wantPattern, size, again) {
 
   // ---------- things worth photographing, each in the setting where it really forms
   const finds = [], haz = [];
-  { const dry = P.filter(p => p.decor > .4 && !p.ent), tubes = P.filter(p => p.scal > .55 && !p.maze && p.lvl >= 1), low = P.filter(p => p.lvl === 2), gro = rooms.filter(r => r.grotto && r.lvl < 2), hall = rooms.find(r => r.hall), far = rooms.find(r => r.goal), big = rooms.find(r => r.big), o = [0, 0, 0];
+  { const dry = P.filter(p => p.decor > .4 && !p.ent), tubes = P.filter(p => p.scal > .55 && !p.maze && p.lvl >= 1), gro = rooms.filter(r => r.grotto && r.lvl < 2), hall = rooms.find(r => r.hall), far = rooms.find(r => r.goal), big = rooms.find(r => r.big), o = [0, 0, 0];
     const inRoom = (r, m) => { const a = R() * TAU, d = rr(.2, m || .7); const lx = cos(a) * d * r.a, lz = sin(a) * d * r.b; return [r.x + lx * r.c - lz * r.s, r.f + r.h * .35, r.z + lx * r.s + lz * r.c]; };
     const inPass = p => { if (!p) return null; const s = p.segs[floor(R() * p.segs.length)], t = R(); return [lerp(s.a.x, s.b.x, t), lerp(s.a.y, s.b.y, t), lerp(s.a.z, s.b.z, t)]; };
     const place = (type, src, dir, ok) => { for (let n = 0; n < 60; n++) { const q = src(); if (!q || field(q[0], q[1], q[2]) > -.3) continue; let dx = 0, dy = 0, dz = 0; if (dir === 'up') dy = 1; else if (dir === 'down') dy = -1; else { const a = R() * TAU; dx = cos(a); dz = sin(a); dy = rr(-.1, .1); }

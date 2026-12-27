@@ -1,8 +1,8 @@
 {
- "build": 10700,
- "version": "1.7.0",
- "notes": "Missing-caver rescues and other recovery missions, paid jobs on the camp board, up to 18 more goals per cave and a career record. New caves have many more side passages that loop back or open into hidden chambers, and a bigger mine with lanterns to light. Tight crawls no longer let you turn round without room.",
- "web": { "file": "underkarst-1.7.0.zip", "sha256": "9bbe7410c8a0e285331a92acfdf7e122d4a5a04cc5f636785c9b30eab1e04c5d" },
- "windows": { "file": "Underkarst-1.7.0-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.7.0-windows.zip", "sha256": "58d8a950ff7c19933966480c1da3bb71331cd20aaeba681ccfaac875bbc66550", "exec": "Underkarst/Underkarst.exe" },
- "linuxSystem": { "file": "underkarst_1.7.0_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.7.0_amd64.deb", "sha256": "9271eec92a09c59eed5d0574e9cbe91609b97477a7890fdcf22d6cb4493be94e", "exec": "/usr/bin/underkarst" }
+ "build": 10701,
+ "version": "1.7.1",
+ "notes": "Smoother play: the corner map, water and saving do less work, so there are fewer hitches. Autosave is now every 5 minutes, and the game still saves at once when you survey, photograph, reach a goal, visit camp or leave. Fixed rescued cavers following you after the rescue team had taken them out.",
+ "web": { "file": "underkarst-1.7.1.zip", "sha256": "c28f1a9352ce89267a09eb2f7d26ca898fff916c35b56b800e4ce07f3f9b251a" },
+ "windows": { "file": "Underkarst-1.7.1-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.7.1-windows.zip", "sha256": "b98f3e9fa5d22cb1ed57246b47fd824f011e4529f89761ef6323b523813fc5fe", "exec": "Underkarst/Underkarst.exe" },
+ "linuxSystem": { "file": "underkarst_1.7.1_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.7.1_amd64.deb", "sha256": "7577d1efd7ade453be15f115c81bf6f250b2d80ebd2e6b3d9f964a2b0dfebcc8", "exec": "/usr/bin/underkarst" }
 }
