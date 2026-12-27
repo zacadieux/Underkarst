@@ -2,8 +2,9 @@
 const { app, BrowserWindow, Menu, shell, protocol, net, ipcMain, session } = require('electron');
 const fs = require('fs'), os = require('os'), path = require('path'), { pathToFileURL } = require('url');
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } }]);
-// use the real graphics card even where Chromium would rather not
-for (const s of ['ignore-gpu-blocklist', 'enable-gpu-rasterization', 'enable-zero-copy', 'force_high_performance_gpu']) app.commandLine.appendSwitch(s);
+// use the real graphics card even where Chromium would rather not, and keep going back to it after a driver hiccup instead of
+// giving up and drawing on the processor
+for (const s of ['ignore-gpu-blocklist', 'force_high_performance_gpu', 'disable-gpu-process-crash-limit']) app.commandLine.appendSwitch(s);
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 app.setName('Underkarst');
 let win = null;
@@ -49,5 +50,7 @@ if (!app.requestSingleInstanceLock()) app.quit(); else {
     protocol.handle('app', q => { const u = new URL(q.url), f = path.normalize(path.join(root, decodeURIComponent(u.pathname) === '/' ? 'index.html' : decodeURIComponent(u.pathname))); return u.host !== 'underkarst' || !f.startsWith(root + path.sep) ? new Response('not here', { status: 404 }) : net.fetch(pathToFileURL(f).toString()); });
     open();
   });
+  // a short note of what went wrong with the graphics, for when somebody reports a black screen: graphics.log beside the settings
+  app.on('child-process-gone', (e, d) => { if (d.type === 'GPU') try { fs.appendFileSync(path.join(app.getPath('userData'), 'graphics.log'), `${new Date().toISOString()} ${d.reason} ${d.exitCode} ${JSON.stringify(app.getGPUFeatureStatus())}\n`); } catch { } });
   app.on('window-all-closed', () => { session.defaultSession.flushStorageData(); app.quit(); });
 }

@@ -1,8 +1,8 @@
 {
- "build": 10701,
- "version": "1.7.1",
- "notes": "Smoother play: the corner map, water and saving do less work, so there are fewer hitches. Autosave is now every 5 minutes, and the game still saves at once when you survey, photograph, reach a goal, visit camp or leave. Fixed rescued cavers following you after the rescue team had taken them out.",
- "web": { "file": "underkarst-1.7.1.zip", "sha256": "c28f1a9352ce89267a09eb2f7d26ca898fff916c35b56b800e4ce07f3f9b251a" },
- "windows": { "file": "Underkarst-1.7.1-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.7.1-windows.zip", "sha256": "b98f3e9fa5d22cb1ed57246b47fd824f011e4529f89761ef6323b523813fc5fe", "exec": "Underkarst/Underkarst.exe" },
- "linuxSystem": { "file": "underkarst_1.7.1_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.7.1_amd64.deb", "sha256": "7577d1efd7ade453be15f115c81bf6f250b2d80ebd2e6b3d9f964a2b0dfebcc8", "exec": "/usr/bin/underkarst" }
+ "build": 10702,
+ "version": "1.7.2",
+ "notes": "Laptop fixes. The menu shows a picture straight away instead of black, the game recovers by itself if the graphics card drops out, and automatic graphics remembers what your computer can handle and can go lower. Settings now names the graphics card in use.",
+ "web": { "file": "underkarst-1.7.2.zip", "sha256": "7f3af63a57901c0d053b32848834dafe94de9950fed3649dadc040f478feef14" },
+ "windows": { "file": "Underkarst-1.7.2-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.7.2-windows.zip", "sha256": "204e6f0ad4d819c1397385da927358404cbbefee703e109a77a29b2ae2e367b5", "exec": "Underkarst/Underkarst.exe" },
+ "linuxSystem": { "file": "underkarst_1.7.2_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.7.2_amd64.deb", "sha256": "069ead5a1ad93a9cafdb49b96a10bf091820992077a4d4fe9a775c8d1e894382", "exec": "/usr/bin/underkarst" }
 }

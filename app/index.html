@@ -6,7 +6,7 @@
 <style>
 :root{color-scheme:dark;--paper:#dfe4d2;--ink:#1c2826;--soft:#51605a;--line:#b4bfa8;--tape:#ff2f7e;--tapeink:#a80e4a;--cond:"Saira Condensed","Arial Narrow",sans-serif;--body:Saira,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#050606;color:#eef0e8;font:16px/1.5 var(--body);user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#050606 url(title.jpg) center/cover no-repeat;color:#eef0e8;font:16px/1.5 var(--body);user-select:none;-webkit-user-select:none;touch-action:none}
 canvas#v{position:fixed;inset:0;width:100%;height:100%;display:block}
 button{font:600 17px/1 var(--cond);color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:0 16px}
 body.pad button:focus,body.pad input:focus,body.pad select:focus,body.pad a:focus{outline:4px solid var(--tape);outline-offset:3px}button:focus-visible,input:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
@@ -68,7 +68,7 @@ body.pad button:focus,body.pad input:focus,body.pad select:focus,body.pad a:focu
 @media(max-width:450px){#bar{gap:2px}#bar button{width:36px!important}#bar svg{left:5px!important;width:22px!important}#bar button:nth-child(7){margin-left:2px!important}}
 @media(max-height:480px){#title h1{font-size:52px}#tl0>p{display:none}#title nav button{min-height:40px;font-size:20px}#title .big{min-height:50px!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-#v{transition:opacity .7s}
+#gnote{max-width:360px;margin:14px 0 0;padding:10px 12px;background:rgba(0,0,0,.72);border-left:5px solid #ffd24a;font-size:15px;line-height:1.4}#v{transition:opacity .7s}
 #title nav button{min-height:46px!important}
 #cont{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px;align-items:center;width:100%;max-width:400px;text-align:left;padding:0;margin:0 0 14px;background:var(--tape);color:#1a0410;min-height:92px;transition:transform .15s}#cont:hover{transform:translateX(4px)}#cont img,#cont .noimg{width:104px;height:92px;object-fit:cover;background:#0a0c0b;display:block}#cont div{padding:10px 14px 10px 0;min-width:0}#cont b{display:block;font:700 28px/1 var(--cond)}#cont strong{display:block;font:600 19px/1.15 var(--cond);margin:3px 0 1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cont span{font:500 15px/1.2 var(--cond)}
 #tback{display:none;margin:0 0 14px}
@@ -99,7 +99,7 @@ body.pad button:focus,body.pad input:focus,body.pad select:focus,body.pad a:focu
   <div id="tl0"><h1>Underkarst</h1>
   <p>Every name dissolves a different limestone cave. Survey it, photograph it, and get back out.</p>
   <button id="cont" class="hide"></button>
-  <nav aria-label="Main menu"><button data-p="new">New cave</button><button data-p="list" id="tcaves">Your caves</button><button id="cav">Your caver</button><button id="how">How to play</button><button data-p="news">What's new</button><button id="opt">Settings</button></nav>
+  <nav aria-label="Main menu"><button data-p="new">New cave</button><button data-p="list" id="tcaves">Your caves</button><button id="cav">Your caver</button><button id="how">How to play</button><button data-p="news">What's new</button><button id="opt">Settings</button></nav><p id="gnote" class="hide" role="status"></p>
   <div class="foot"><span id="tcash"></span><button id="fulls" class="hide">Full screen</button><button id="quitg" class="hide">Quit</button></div></div>
   <section id="tp" class="hide" aria-live="polite"><button id="tback" class="alt">Back</button>
     <div id="tnewp"><h2>New cave</h2>
