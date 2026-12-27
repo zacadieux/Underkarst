@@ -1,8 +1,8 @@
 {
- "build": 10702,
- "version": "1.7.2",
- "notes": "Laptop fixes. The menu shows a picture straight away instead of black, the game recovers by itself if the graphics card drops out, and automatic graphics remembers what your computer can handle and can go lower. Settings now names the graphics card in use.",
- "web": { "file": "underkarst-1.7.2.zip", "sha256": "7f3af63a57901c0d053b32848834dafe94de9950fed3649dadc040f478feef14" },
- "windows": { "file": "Underkarst-1.7.2-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.7.2-windows.zip", "sha256": "204e6f0ad4d819c1397385da927358404cbbefee703e109a77a29b2ae2e367b5", "exec": "Underkarst/Underkarst.exe" },
- "linuxSystem": { "file": "underkarst_1.7.2_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.7.2_amd64.deb", "sha256": "069ead5a1ad93a9cafdb49b96a10bf091820992077a4d4fe9a775c8d1e894382", "exec": "/usr/bin/underkarst" }
+ "build": 10800,
+ "version": "1.8.0",
+ "notes": "An inflatable raft you pump up by hand. Eight new cave formations, and things people left behind: saltpetre works, a stone hut, a shelter store, a drip station, an old tourist path and a visitors' book. Sample missions for the lab, with a fourth job on the camp board. Weak roofs can come down and block a passage, but only where there is another way round.",
+ "web": { "file": "underkarst-1.8.0.zip", "sha256": "c022c124856eca861b78ace4bcc962621c3df719b9e305a706fc3ef07d4a13f0" },
+ "windows": { "file": "Underkarst-1.8.0-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.8.0-windows.zip", "sha256": "1a19f306ad8a104552b613e11198c33740c8dff95ff35dba00bed3bc97ec9664", "exec": "Underkarst/Underkarst.exe" },
+ "linuxSystem": { "file": "underkarst_1.8.0_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.8.0_amd64.deb", "sha256": "c2359e8d852c13e09aed44309fae99f559256c32cde72739cc748cd6a39c39c6", "exec": "/usr/bin/underkarst" }
 }
