@@ -1,8 +1,8 @@
 {
- "build": 10800,
- "version": "1.8.0",
- "notes": "An inflatable raft you pump up by hand. Eight new cave formations, and things people left behind: saltpetre works, a stone hut, a shelter store, a drip station, an old tourist path and a visitors' book. Sample missions for the lab, with a fourth job on the camp board. Weak roofs can come down and block a passage, but only where there is another way round.",
- "web": { "file": "underkarst-1.8.0.zip", "sha256": "c022c124856eca861b78ace4bcc962621c3df719b9e305a706fc3ef07d4a13f0" },
- "windows": { "file": "Underkarst-1.8.0-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.8.0-windows.zip", "sha256": "1a19f306ad8a104552b613e11198c33740c8dff95ff35dba00bed3bc97ec9664", "exec": "Underkarst/Underkarst.exe" },
- "linuxSystem": { "file": "underkarst_1.8.0_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.8.0_amd64.deb", "sha256": "c2359e8d852c13e09aed44309fae99f559256c32cde72739cc748cd6a39c39c6", "exec": "/usr/bin/underkarst" }
+ "build": 10801,
+ "version": "1.8.1",
+ "notes": "Proper rock sounds for roof falls, falling blocks, picks and the sample hammer. You can no longer slide into a gap too low to fit, and the camera keeps clear of the rock in tight squeezes. Automatic graphics no longer drops detail because of a stutter while new passage loads.",
+ "web": { "file": "underkarst-1.8.1.zip", "sha256": "907ca99ca0df8606410b27eab160eabbdf731d99e11bdf5e90bbd0c535497a45" },
+ "windows": { "file": "Underkarst-1.8.1-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.8.1-windows.zip", "sha256": "7b861555a0fad5a20564ff16720a100350b07ba02c0c02c45c024efc4d82b230", "exec": "Underkarst/Underkarst.exe" },
+ "linuxSystem": { "file": "underkarst_1.8.1_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.8.1_amd64.deb", "sha256": "214755aeca5cb5a91acbddb680acbcd7532aacebe09786fceea4615bf34e66b8", "exec": "/usr/bin/underkarst" }
 }
