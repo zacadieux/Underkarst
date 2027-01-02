@@ -1,8 +1,8 @@
 {
- "build": 10900,
- "version": "1.9.0",
- "notes": "Flash floods: a short warning and a building roar, then brown water off every stream. Bigger new caves with avens climbing into a high series, tall canyons, bedding planes and tubes, more loops and hidden chambers. The raft no longer stops in wide shallow water saying it is too narrow.",
- "web": { "file": "underkarst-1.9.0.zip", "sha256": "a5ed53a9aece3e4942ee2f69a4eb3f1c3138aff254405ae9d5021789eff67cc1" },
- "windows": { "file": "Underkarst-1.9.0-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.9.0-windows.zip", "sha256": "f886bb9f1504146c637ad3f1d8afc200a3f0593218d317bc80b44904b913c2ad", "exec": "Underkarst/Underkarst.exe" },
- "linuxSystem": { "file": "underkarst_1.9.0_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.9.0_amd64.deb", "sha256": "ddc79a0dcf0f26cf61b77b9a8adc5c276219000e0f8dc60faa7ff6651bd768dc", "exec": "/usr/bin/underkarst" }
+ "build": 10901,
+ "version": "1.9.1",
+ "notes": "Press P for a screenshot with the cave, your position and the state of the water written along the bottom, saved in Pictures/Underkarst. Switching between first and third person has moved from P to O.",
+ "web": { "file": "underkarst-1.9.1.zip", "sha256": "6554061eeb840fc5952fb940bf0143797a5cdc09a3bbe03281f5634eb1d595be" },
+ "windows": { "file": "Underkarst-1.9.1-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.9.1-windows.zip", "sha256": "7dd21f3c4063c5fc544a0840797d0ab3d4c982dea05895f7ac8c66183869b422", "exec": "Underkarst/Underkarst.exe" },
+ "linuxSystem": { "file": "underkarst_1.9.1_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.9.1_amd64.deb", "sha256": "6a4e12da7c88faa09172aeaf433b3683511d4487857c33dec8918876f946b29b", "exec": "/usr/bin/underkarst" }
 }

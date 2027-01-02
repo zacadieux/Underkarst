@@ -46,6 +46,8 @@ function open() {
 if (!app.requestSingleInstanceLock()) app.quit(); else {
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
   app.whenReady().then(() => {
+    // P in the game saves a debugging screenshot: put it straight into Pictures/Underkarst with no dialog
+    session.defaultSession.on('will-download', (e, item) => { try { const dir = path.join(app.getPath('pictures'), 'Underkarst'); fs.mkdirSync(dir, { recursive: true }); item.setSavePath(path.join(dir, path.basename(item.getFilename()))); } catch (err) { } });
     const root = path.join(__dirname, 'game');
     protocol.handle('app', q => { const u = new URL(q.url), f = path.normalize(path.join(root, decodeURIComponent(u.pathname) === '/' ? 'index.html' : decodeURIComponent(u.pathname))); return u.host !== 'underkarst' || !f.startsWith(root + path.sep) ? new Response('not here', { status: 404 }) : net.fetch(pathToFileURL(f).toString()); });
     open();
