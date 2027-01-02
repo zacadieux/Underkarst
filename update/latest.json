@@ -1,8 +1,8 @@
 {
- "build": 10901,
- "version": "1.9.1",
- "notes": "Press P for a screenshot with the cave, your position and the state of the water written along the bottom, saved in Pictures/Underkarst. Switching between first and third person has moved from P to O.",
- "web": { "file": "underkarst-1.9.1.zip", "sha256": "6554061eeb840fc5952fb940bf0143797a5cdc09a3bbe03281f5634eb1d595be" },
- "windows": { "file": "Underkarst-1.9.1-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.9.1-windows.zip", "sha256": "7dd21f3c4063c5fc544a0840797d0ab3d4c982dea05895f7ac8c66183869b422", "exec": "Underkarst/Underkarst.exe" },
- "linuxSystem": { "file": "underkarst_1.9.1_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.9.1_amd64.deb", "sha256": "6a4e12da7c88faa09172aeaf433b3683511d4487857c33dec8918876f946b29b", "exec": "/usr/bin/underkarst" }
+ "build": 10902,
+ "version": "1.9.2",
+ "notes": "The creek at the entrance now lies in a stony bed, follows the ledges down the sinkhole and runs into the cave mouth; ferns round the mouth and a drip line along its lip. Plus: the raft no longer catches on unseen rock, the notebook map has a way-out line, labels and buttons, and avens are easier to spot.",
+ "web": { "file": "underkarst-1.9.2.zip", "sha256": "a43dfd574023c7e7c6cc629c5d492dcdb8b8d253a9c572ae136feea021539acb" },
+ "windows": { "file": "Underkarst-1.9.2-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.9.2-windows.zip", "sha256": "59f63e6857640f2df76e5af77e00ba6d9674ee259ca9a016ce5fe293afedf0f7", "exec": "Underkarst/Underkarst.exe" },
+ "linuxSystem": { "file": "underkarst_1.9.2_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.9.2_amd64.deb", "sha256": "b916591813a64b307e74cbecd550759a12fed3ea6a9a5b49b0833042517329d1", "exec": "/usr/bin/underkarst" }
 }
