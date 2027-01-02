@@ -1,8 +1,8 @@
 {
- "build": 10802,
- "version": "1.8.2",
- "notes": "Fixed long slanted scratch lines that covered some cave walls; they now look like the dried-mud worm tracks they were meant to be. The underground camp tent has poles, seams, a door and guy lines. Surface bushes are leafy, not blocky.",
- "web": { "file": "underkarst-1.8.2.zip", "sha256": "90c783b38092561947ce29ab2a8663747c89d9d18a353dacc14ed6cdd2a40a44" },
- "windows": { "file": "Underkarst-1.8.2-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.8.2-windows.zip", "sha256": "9aaf1b505d2cdbaa19040288613bca6a52de78924838c5811989b0b6e25e0ea3", "exec": "Underkarst/Underkarst.exe" },
- "linuxSystem": { "file": "underkarst_1.8.2_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.8.2_amd64.deb", "sha256": "62a24718112234ee6d5224ffa86c292f29aa3d10c6b941d25491b0f5aec92aa5", "exec": "/usr/bin/underkarst" }
+ "build": 10900,
+ "version": "1.9.0",
+ "notes": "Flash floods: a short warning and a building roar, then brown water off every stream. Bigger new caves with avens climbing into a high series, tall canyons, bedding planes and tubes, more loops and hidden chambers. The raft no longer stops in wide shallow water saying it is too narrow.",
+ "web": { "file": "underkarst-1.9.0.zip", "sha256": "a5ed53a9aece3e4942ee2f69a4eb3f1c3138aff254405ae9d5021789eff67cc1" },
+ "windows": { "file": "Underkarst-1.9.0-windows.zip", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/Underkarst-1.9.0-windows.zip", "sha256": "f886bb9f1504146c637ad3f1d8afc200a3f0593218d317bc80b44904b913c2ad", "exec": "Underkarst/Underkarst.exe" },
+ "linuxSystem": { "file": "underkarst_1.9.0_amd64.deb", "url": "https://raw.githubusercontent.com/zacadieux/Underkarst/builds/underkarst_1.9.0_amd64.deb", "sha256": "ddc79a0dcf0f26cf61b77b9a8adc5c276219000e0f8dc60faa7ff6651bd768dc", "exec": "/usr/bin/underkarst" }
 }
